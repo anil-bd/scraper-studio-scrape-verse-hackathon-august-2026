@@ -2,6 +2,8 @@
 
 Everything below is a set of copy-pasteable prompts that build, run and self-heal a Bright Data scraper with a coding agent. Run them verbatim against the demo store first, then point the same prompts at the target you picked for your project.
 
+Still picking a project? [Three ideas to demo](DEMO-IDEAS.md), each chosen so Scraper Studio is unavoidable and the self-heal is real rather than staged.
+
 **Before you build**
 
 - Sign up free at [brightdata.com](https://brightdata.com/?hs_signup=1&utm_source=docs). No card required, 5,000 credits a month on the free tier.
