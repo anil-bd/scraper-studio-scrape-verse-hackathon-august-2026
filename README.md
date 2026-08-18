@@ -1,3 +1,26 @@
+**Demo repo for [Into the Scrape-Verse](https://www.wemakedevs.org/hackathons/scrape-verse), the WeMakeDevs hackathon sponsored by Bright Data. 17 to 23 August 2026, online from anywhere or in person in San Francisco, solo or in teams of up to four.**
+
+Everything below is a set of copy-pasteable prompts that build, run and self-heal a Bright Data scraper with a coding agent. Run them verbatim against the demo store first, then point the same prompts at the target you picked for your project.
+
+**Before you build**
+
+- Sign up free at [brightdata.com](https://brightdata.com/?hs_signup=1&utm_source=docs). No card required, 5,000 credits a month on the free tier.
+- Apply the promo code `wemakedevs`, lowercase, for the extra $50 in hackathon credits.
+- Pick a target that is not already in Bright Data's pre-built scraper library. Step 0 below shows you how to check.
+- Scrape public data only. No login-protected pages, no paywalled content, no personal data.
+- Keep your API token and your `.env` out of your repo and out of your demo video.
+
+**What the judges are looking for**
+
+- At least one working create-and-run flow, with the Collector ID as proof.
+- A self-healing demonstration wherever the target allows one.
+- The Collector ID wired into something downstream: an API, a database, a schedule, a dashboard.
+- A repo with reproducible setup instructions, and an explanation of the code your agent generated.
+
+Full rules, prizes, credits and the submission form: [wemakedevs.org/hackathons/scrape-verse](https://www.wemakedevs.org/hackathons/scrape-verse)
+
+---
+
 # Bright Data Scraper Studio: Coding Agent Prompts
 
 Copy-pasteable prompts for building a [Bright Data Scraper Studio](https://docs.brightdata.com/datasets/scraper-studio/coding-agent-prompts) scraper with a coding agent (Claude Code, Cursor, or Codex).
