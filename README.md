@@ -51,6 +51,8 @@ Every example below targets the public demo store **[shopalto.xyz](https://shopa
 
 You do **not** install the Bright Data CLI ahead of time. The prompts run it through `npx`, which fetches the latest version on demand, no global dependency to maintain.
 
+Every prompt below authenticates with `bdata login --device`. The device flow prints a code and a URL, you confirm it in your browser, and the CLI picks up the session. Use it instead of the plain `bdata login` browser callback, which does not complete reliably when the CLI is running inside a coding agent, a remote shell or an SSH session. If you prefer to skip the browser entirely, [generate an API token](https://brightdata.com/cp/setting) and run `npx -p @brightdata/cli bdata login --api-key <YOUR_TOKEN>` instead.
+
 ---
 
 ## Step 0: Check the Bright Data Scraper library first
@@ -79,7 +81,7 @@ No match in the library? Paste this prompt and replace the two values in angle b
 ```text
 Build and run a Bright Data scraper. Run every Bright Data CLI command through `npx -p @brightdata/cli` so nothing is installed globally. Replace <TARGET_URL> and <FIELDS TO EXTRACT>, then do each step in order and stop if a step fails:
 
-1. Authenticate by running `npx -p @brightdata/cli bdata login`. npx fetches the CLI on demand, so there is nothing to install.
+1. Authenticate by running `npx -p @brightdata/cli bdata login --device`, then confirm the code in the browser when the CLI prints it. npx fetches the CLI on demand, so there is nothing to install.
 2. Create a Bright Data scraper for <TARGET_URL> that extracts: <FIELDS TO EXTRACT>. Report the Collector ID.
 3. Run that scraper on the same URL and pretty-print the result.
 ```
@@ -105,7 +107,7 @@ To run the full build → run → heal → approve → re-run loop, paste this s
 ```text
 Build, run, heal and verify a Bright Data scraper end to end. Run every Bright Data CLI command through `npx -p @brightdata/cli` so nothing is installed globally. Do every step in order and stop if a step fails:
 
-1. Authenticate by running `npx -p @brightdata/cli bdata login`. npx fetches the CLI on demand, so there is nothing to install.
+1. Authenticate by running `npx -p @brightdata/cli bdata login --device`, then confirm the code in the browser when the CLI prints it. npx fetches the CLI on demand, so there is nothing to install.
 2. Create a Bright Data scraper for https://shopalto.xyz/product/aurora-wireless-headphones that extracts two fields: product name and price. Report the Collector ID.
 3. Run that scraper on the same URL and pretty-print the result. Expect one row with name and price.
 4. Heal the scraper in place to also capture description, image url and rating alongside the existing name and price. Keep the same Collector ID, anchor the heal on the same URL and show the approval envelope.
@@ -126,7 +128,7 @@ Work through the prompts below one at a time when you want to inspect each Colle
 ### 3.1: Authenticate the CLI
 
 ```text
-Run every Bright Data CLI command through `npx -p @brightdata/cli` so nothing is installed globally. Authenticate by running `npx -p @brightdata/cli bdata login`, then confirm the version with `npx -p @brightdata/cli bdata --version` before continuing.
+Run every Bright Data CLI command through `npx -p @brightdata/cli` so nothing is installed globally. Authenticate by running `npx -p @brightdata/cli bdata login --device` and confirm the code in the browser when the CLI prints it, then confirm the version with `npx -p @brightdata/cli bdata --version` before continuing.
 ```
 
 > **Expected result:** the agent prints a `bdata` version and confirms it is authenticated.
@@ -184,7 +186,7 @@ Once a scraper works for a single page, reuse the **same Collector ID** to run i
 ```text
 Run an existing Bright Data scraper across multiple URLs in one batch. Run every Bright Data CLI command through `npx -p @brightdata/cli` so nothing is installed globally. Replace <COLLECTOR_ID> with the Collector ID from the build step, then do each step in order and stop if a step fails:
 
-1. Authenticate by running `npx -p @brightdata/cli bdata login`. npx fetches the CLI on demand, so there is nothing to install.
+1. Authenticate by running `npx -p @brightdata/cli bdata login --device`, then confirm the code in the browser when the CLI prints it. npx fetches the CLI on demand, so there is nothing to install.
 2. Run collector <COLLECTOR_ID> against all of the following URLs in a single batch run:
    https://shopalto.xyz/product/pulse-smartwatch
    https://shopalto.xyz/product/clack-75-mechanical-keyboard
